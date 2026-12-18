@@ -6,7 +6,6 @@ publish = true
 description = "Shared runtime and context utilities for Rust applications"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/PrimeTimeTran/profuse"
-readme = "README.md"
 keywords = ["runtime", "context", "utilities"]
 categories = ["development-tools"]
 

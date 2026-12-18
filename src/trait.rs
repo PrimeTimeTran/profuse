@@ -2,22 +2,7 @@ use crate::prelude::*;
 
 pub trait Ctx: Clone + Send + Sync + 'static {
 	type State: Clone;
-
 	fn state() -> Self::State;
-}
-
-#[derive(Debug, Clone, Default)]
-pub struct C;
-
-#[derive(Debug, Clone, Default)]
-pub struct S;
-
-impl Ctx for C {
-	type State = S;
-
-	fn state() -> Self::State {
-		S
-	}
 }
 
 pub trait EventSink<E>: Send + Sync + 'static {
@@ -31,3 +16,17 @@ pub trait ReceivesEvents {
 pub trait SendsEvents {
 	fn send(&self, event: event::Event);
 }
+
+#[derive(Debug, Clone, Default)]
+pub struct C;
+
+impl Ctx for C {
+	type State = S;
+
+	fn state() -> Self::State {
+		S
+	}
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct S;

@@ -24,9 +24,9 @@
 //!
 use std::sync::atomic::Ordering;
 
-use uuid::Timestamp;
+// use uuid::Timestamp;
 
-use crate::prelude::{*};
+use crate::prelude::*;
 
 pub(crate) use crate::event as e;
 
@@ -341,8 +341,8 @@ impl EventBus {
 	// #[cfg(target_arch = "wasm32")]
 	pub fn emit(&self, event: e::Event) {
 		match self.tx.send(event.clone()) {
-			Ok(count) => {
-				// tracing::info!("📡 Event emitted: {:?} → {} receiver(s)", event.kind, count);
+			Ok(_count) => {
+				// ...
 			}
 			Err(_) => {
 				tracing::info!("⚠️ Event emitted with NO receivers: {:?}", event.kind);
