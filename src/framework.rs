@@ -5,6 +5,7 @@ pub struct Kontex {
 	platform: Platform,
 	app: App,
 }
+
 impl Kontex {
 	pub fn new(app: App) -> Result<Self> {
 		let platform = if cfg!(target_os = "macos") {

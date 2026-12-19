@@ -14,6 +14,13 @@ impl EventBus {
 		Self { tx }
 	}
 
+	/// Application-level event sender.
+	pub fn sender(&self) -> BroadcastSender<e::Event> {
+		BroadcastSender {
+			tx: self.tx.clone(),
+		}
+	}
+
 	/// Raw Tokio broadcast receiver.
 	pub fn subscribe(&self) -> broadcast::Receiver<e::Event> {
 		tracing::info!("EventBus subscribe RAW");
@@ -28,13 +35,6 @@ impl EventBus {
 			id,
 			owner,
 			rx: self.tx.subscribe(),
-		}
-	}
-
-	/// Application-level event sender.
-	pub fn sender(&self) -> BroadcastSender<e::Event> {
-		BroadcastSender {
-			tx: self.tx.clone(),
 		}
 	}
 }
